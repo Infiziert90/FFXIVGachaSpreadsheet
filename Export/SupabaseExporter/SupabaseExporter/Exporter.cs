@@ -335,43 +335,67 @@ public class Exporter
         var result = await context.Reductions.OrderBy(l => l.Id).ToListAsync();
         
         Logger.Information($"Rows found {result.Count:N0}");
-        if (result.Count == 0)
+        var path = "LocalCache/Reduction/";
+        if (result.Count != 0)
         {
-            Logger.Warning("No records found");
-            return [];
+            var lastId = result.Last().Id.ToString();
+            await WriteCsv(path, lastId, result, new ReductionExportMap());
+        
+            await context.Reductions.Where(l => l.Id <= result.Last().Id).ExecuteDeleteAsync();
+            await context.Database.ExecuteSqlAsync($"vacuum full;");
+            result.Clear();
+            context.ChangeTracker.Clear();
         }
 
-        return result.ToArray();
+        var data = ReadFolderStatic<ReductionModel>(path, 0, new ReductionImportMap()).ToArray();
+        Logger.Information("Done exporting reduction data....");
+        return data;
     }
     
     public async Task<FashionReportModel[]> LoadFashionData(DatabaseContext context)
     {
         Logger.Information("Exporting fashion report data");
         var result = await context.FashionReport.OrderBy(l => l.Id).ToListAsync();
-
-        Logger.Information($"Rows found: {result.Count:N0}");
-        if (result.Count == 0)
+        
+        Logger.Information($"Rows found {result.Count:N0}");
+        var path = "LocalCache/Fashion/";
+        if (result.Count != 0)
         {
-            Logger.Warning("No records found");
-            return [];
+            var lastId = result.Last().Id.ToString();
+            await WriteCsv(path, lastId, result, new FashionReportExportMap());
+        
+            await context.FashionReport.Where(l => l.Id <= result.Last().Id).ExecuteDeleteAsync();
+            await context.Database.ExecuteSqlAsync($"vacuum full;");
+            result.Clear();
+            context.ChangeTracker.Clear();
         }
 
-        return result.ToArray();
+        var data = ReadFolderStatic<FashionReportModel>(path, 0, new FashionReportImportMap()).ToArray();
+        Logger.Information("Done exporting fashion report data....");
+        return data;
     }
 
     public async Task<FateRewardModel[]> LoadFateData(DatabaseContext context)
     {
         Logger.Information("Exporting fate data");
         var result = await context.FateReward.OrderBy(l => l.Id).ToListAsync();
-
-        Logger.Information($"Rows found: {result.Count:N0}");
-        if (result.Count == 0)
+        
+        Logger.Information($"Rows found {result.Count:N0}");
+        var path = "LocalCache/Fate/";
+        if (result.Count != 0)
         {
-            Logger.Warning("No records found");
-            return [];
+            var lastId = result.Last().Id.ToString();
+            await WriteCsv(path, lastId, result, new FateRewardExportMap());
+        
+            await context.FateReward.Where(l => l.Id <= result.Last().Id).ExecuteDeleteAsync();
+            await context.Database.ExecuteSqlAsync($"vacuum full;");
+            result.Clear();
+            context.ChangeTracker.Clear();
         }
 
-        return result.ToArray();
+        var data = ReadFolderStatic<FateRewardModel>(path, 0, new FateRewardImportMap()).ToArray();
+        Logger.Information("Done exporting fate data....");
+        return data;
     }
     
     public async Task ExportSubmarineData(DatabaseContext context, Submarines processor)

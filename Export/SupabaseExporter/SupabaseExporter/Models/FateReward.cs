@@ -129,7 +129,7 @@ public class FateRewardModel : BaseModel
         {
             if (RewardsArray.Length > 10)
             {
-                Logger.Error($"Invalid length found, ID: {Id}");
+                Logger.Error($"Invalid length found (RewardsArray), ID: {Id}");
                 return [];
             }
 
@@ -141,9 +141,9 @@ public class FateRewardModel : BaseModel
         var counter = 0;
         foreach (var range in span.Split(','))
         {
-            if (counter >= 6)
+            if (counter >= 10)
             {
-                Logger.Error($"Invalid length found, ID: {Id}");
+                Logger.Error($"Invalid length found (Rewards), ID: {Id}");
                 return [];
             }
             
@@ -170,7 +170,7 @@ public class FateRewardModel : BaseModel
         {
             if (AdditionalRewardsArray.Length > 6)
             {
-                Logger.Error($"Invalid length found, ID: {Id}");
+                Logger.Error($"Invalid additional length found (AdditionalRewardsArray), ID: {Id}");
                 return [];
             }
 
@@ -184,7 +184,7 @@ public class FateRewardModel : BaseModel
         {
             if (counter >= 6)
             {
-                Logger.Error($"Invalid length found, ID: {Id}");
+                Logger.Error($"Invalid additional length found (AdditionalRewards), ID: {Id}");
                 return [];
             }
             
