@@ -38,6 +38,7 @@ public class OccultTreasures : CofferBase
                     return;
             }
             
+            // old data has no territory key
             var territory = treasure.Territory == 0 ? 1252 : treasure.Territory;
             if (!CollectedData.ContainsKey(territory))
                 CollectedData[territory] = [];
