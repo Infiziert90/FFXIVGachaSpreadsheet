@@ -17,8 +17,8 @@ public class FashionReport : IDisposable
     public void ProcessAllData(Models.FashionReportModel[] data)
     {
         Logger.Information("Processing fashion report data");
-        Fetch(data);
         MergeOld();
+        Fetch(data);
         Combine();
         Export();
         Dispose();
@@ -34,7 +34,7 @@ public class FashionReport : IDisposable
 
     private void Fetch(Models.FashionReportModel[] data)
     {
-        foreach (var record in data)
+        foreach (var record in data.OrderBy(record => record.WeekNum))
         {
             var score = record.Score;
             var slots = SetSlots(record);
@@ -75,6 +75,9 @@ public class FashionReport : IDisposable
             {
                 if (slot.Item == 0) 
                     continue;
+
+                if (ProcessedData.IsItemInCategory(slot.Hint, slot.Item) && slot.Stamp != 0)
+                    ProcessedData.RemoveGoldRecord(slot.Hint, slot.Item);
 
                 if (slot.Stamp == 0)
                     ProcessedData.AddGoldRecord(slot.Hint, slot.Item);
