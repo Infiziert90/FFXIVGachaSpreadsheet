@@ -15,6 +15,19 @@ public class Fashion
             Categories.Add(category, new Dictionary<uint, long> {{item, 1}});
     }
 
+    public void RemoveGoldRecord(uint category, uint item)
+    {
+        if (Categories.TryGetValue(category, out var data))
+            data.Remove(item);
+    }
+
+    public bool IsItemInCategory(uint category, uint item)
+    {
+        if (Categories.TryGetValue(category, out var data))
+            return data.ContainsKey(item);
+        return false;
+    }
+
     public class Slot(uint id, string name, Dictionary<uint, DyeData> data)
     {
         public uint Id = id;
