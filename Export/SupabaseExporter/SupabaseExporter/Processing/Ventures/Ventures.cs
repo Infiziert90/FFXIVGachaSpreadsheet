@@ -170,7 +170,7 @@ public class Ventures : IDisposable
         var totalSeals = (double) validGear.Sum(i => Sheets.GCSupplySheet.GetRow(i.Item.LevelItem.RowId).SealsExpertDelivery);
         var totalFCPoints = validGear.Sum(Utils.CalculateFCPoints);
             
-        Logger.Information($"{title} {ventures.Length:N0}");
+        Logger.Information($"{title} {ventures.Length:N0} (Gear: {validGear.Length:N0})");
         Logger.Information("");
         Logger.Information("= Gear Average =");
         Logger.Information($"iLvL: {totalLvl / ventures.Length:F2}");
